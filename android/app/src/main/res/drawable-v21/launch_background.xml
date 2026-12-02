@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:drawable="@color/launch_background" />
-    <item>
-        <bitmap
-            android:gravity="center"
-            android:src="@mipmap/ic_launcher" />
-    </item>
+    <!--
+        Use the launcher icon as a drawable instead of a <bitmap>. On Android 8+
+        @mipmap/ic_launcher resolves to an adaptive-icon XML, which a <bitmap>
+        cannot decode.
+    -->
+    <item
+        android:width="104dp"
+        android:height="104dp"
+        android:drawable="@mipmap/ic_launcher"
+        android:gravity="center" />
 </layer-list>
