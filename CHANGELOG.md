@@ -18,7 +18,7 @@ semantic versioning once public releases begin.
 - Pull-to-refresh, resume refresh, stale-request protection, and error states.
 - Custom adaptive, round, and monochrome launcher icons.
 - Dark launch screen.
-- Automated unit and widget tests (12 passing).
+- Automated unit and widget tests (13 passing, including a 360-wide layout check).
 - Setup, architecture, privacy, testing, roadmap, and contribution docs.
 
 ### Known limitations

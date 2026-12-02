@@ -8,7 +8,7 @@ Current status:
 | Check | Status |
 | --- | --- |
 | `flutter analyze` | Passing |
-| `flutter test` | 12 tests passing |
+| `flutter test` | 13 tests passing |
 | `flutter build apk --debug` | Passing |
 | Physical-device acceptance | **Not run yet** |
 
@@ -31,7 +31,7 @@ Expected results:
 - `flutter test` → `All tests passed!`
 - `flutter build apk --debug` → `Built ... app-debug.apk`
 
-### What the 12 tests cover
+### What the 13 tests cover
 
 **Duration formatting** (`test/core/duration_formatter_test.dart`)
 
@@ -53,6 +53,7 @@ Expected results:
 10. The app asks for Usage access when permission is missing.
 11. Granting access moves to the dashboard and shows injected data.
 12. The dashboard opens the full app list and filters it by search.
+13. The dashboard and app list fit a 360-wide phone without overflow.
 
 The fake repository in `test/support/fake_usage_stats_repository.dart` keeps
 these tests independent of Android.
@@ -62,7 +63,8 @@ these tests independent of Android.
 - Kotlin `UsageStatsReader` and `UsageStatsChannel`.
 - `AppOpsManager` permission behaviour on real OEM builds.
 - Real `UsageStatsManager` data shapes and delays.
-- Layout on very small screens or extreme font scaling.
+- Layout at extreme font scaling or widths below 360 dp (360 dp is covered by a
+  widget test).
 - Chart rendering pixel-by-pixel.
 
 Those are covered by the manual checklist below, with native tests planned for a

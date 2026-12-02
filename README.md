@@ -188,7 +188,7 @@ More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 | Check | Result |
 | --- | --- |
 | `flutter analyze` | Clean |
-| `flutter test` | 12 tests passing |
+| `flutter test` | 13 tests passing |
 | `flutter build apk --debug` | Successful after icon/splash changes |
 | Release permission audit | `PACKAGE_USAGE_STATS` only (no `INTERNET`); release APK is debug-signed and not for distribution |
 | Physical Android phone | **Not yet tested — required before Milestone 1 is closed** |

@@ -59,6 +59,7 @@ void main() {
   Future<FakeUsageStatsRepository> pumpApp(
     WidgetTester tester, {
     bool hasAccess = true,
+    Size size = const Size(420, 900),
   }) async {
     final repository = FakeUsageStatsRepository(
       hasAccess: hasAccess,
@@ -66,7 +67,7 @@ void main() {
       dailyTotals: dailyTotals,
     );
 
-    await tester.binding.setSurfaceSize(const Size(420, 900));
+    await tester.binding.setSurfaceSize(size);
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.pumpWidget(ScreenTimeCompanionApp(repository: repository));
     await tester.pumpAndSettle();
@@ -111,5 +112,23 @@ void main() {
     expect(find.text('App usage'), findsOneWidget);
     expect(find.text('Search installed apps'), findsOneWidget);
     expect(find.text('Instagram'), findsOneWidget);
+  });
+
+  testWidgets('dashboard fits a 360-wide phone without overflow', (
+    tester,
+  ) async {
+    await pumpApp(tester, size: const Size(360, 800));
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('TOTAL APP USAGE'), findsOneWidget);
+
+    await tester.drag(find.byType(ListView), const Offset(0, -500));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+
+    await tester.tap(find.text('See all'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.text('Search installed apps'), findsOneWidget);
   });
 }
