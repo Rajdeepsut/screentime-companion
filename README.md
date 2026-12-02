@@ -151,6 +151,7 @@ More detail: [architecture notes](docs/ARCHITECTURE.md).
 | Area | Status |
 | --- | --- |
 | Android usage tracking | Implemented; physical-device acceptance pending |
+| CI (GitHub Actions) | Passing on `main` — analyze, test, debug APK |
 | Automated tests | 13 passing |
 | `flutter analyze` | Clean |
 | Debug APK | Builds successfully |
@@ -212,8 +213,8 @@ flutter build apk --debug
 ```
 
 CI runs the same checks on every push and pull request, then uploads the debug
-APK as a workflow artifact. The documentation screenshots can be regenerated
-from the real widgets:
+APK as a workflow artifact (kept for 14 days). The documentation screenshots can
+be regenerated from the real widgets:
 
 ```powershell
 flutter test tool\generate_screenshots_test.dart --update-goldens
@@ -253,6 +254,7 @@ screentime-companion/
 | [Testing](docs/TESTING.md) | Automated checks and the physical-device acceptance checklist |
 | [Roadmap](docs/ROADMAP.md) | Phases, exit criteria, and explicitly rejected features |
 | [Contributing](CONTRIBUTING.md) | Workflow, code style, privacy review, PR checklist |
+| [Code of Conduct](CODE_OF_CONDUCT.md) | Community expectations and enforcement |
 | [Security](SECURITY.md) | Private vulnerability reporting |
 | [Changelog](CHANGELOG.md) | Version history |
 
@@ -275,8 +277,9 @@ person's report. See [docs/ROADMAP.md](docs/ROADMAP.md).
 ## Contributing
 
 Contributions are welcome, especially accessibility, testing, and documentation
-improvements. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a
-pull request. Privacy changes receive extra review.
+improvements. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and the
+[Code of Conduct](CODE_OF_CONDUCT.md) before opening a pull request. Privacy
+changes receive extra review.
 
 ## Security
 

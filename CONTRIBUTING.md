@@ -20,6 +20,9 @@ publish another person's usage data, screenshots, messages, contacts, or device
 identifiers in issues, pull requests, or commit messages. Redact personal
 information from logs and screenshots.
 
+All participants are expected to follow [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+Report unacceptable behaviour privately to the maintainer.
+
 ## Development workflow
 
 ```powershell
