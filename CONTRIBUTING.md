@@ -34,6 +34,9 @@ Run the app on a phone for any change that touches permissions, Kotlin, lifecycl
 or real usage data. Widget tests with a fake repository are not enough for native
 behaviour.
 
+CI runs `flutter analyze`, `flutter test`, and `flutter build apk --debug` on every
+push and pull request. A pull request should not be merged with a red CI run.
+
 ### Branches and commits
 
 - Branch from `main`: `feat/short-name`, `fix/short-name`, `docs/short-name`.
@@ -77,6 +80,12 @@ behaviour.
 
 - Update the README, privacy model, testing checklist, and roadmap when behaviour
   or scope changes.
+- If the UI changes intentionally, regenerate the documentation screenshots:
+
+  ```powershell
+  flutter test tool\generate_screenshots_test.dart --update-goldens
+  ```
+
 - Keep commands copy-pasteable for PowerShell on Windows.
 - Do not claim a feature is verified until it has been tested on a device.
 
@@ -124,10 +133,8 @@ Include:
 - Relevant `adb logcat` lines with personal data removed.
 - A screenshot only if it contains no personal usage details, or redact it.
 
-Security or privacy issues should be reported privately to the maintainers rather
-than posted publicly with exploit details. If no private channel is available,
-open a minimal issue asking for a private contact method and do not include
-sensitive data.
+Security or privacy issues should be reported privately according to
+[SECURITY.md](SECURITY.md), not posted publicly with exploit details.
 
 ## License
 

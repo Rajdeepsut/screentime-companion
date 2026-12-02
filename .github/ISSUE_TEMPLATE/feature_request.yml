@@ -1,0 +1,54 @@
+name: Feature request
+description: Suggest a focused improvement that fits the project's privacy principles.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ScreenTime Companion is privacy-first and Android-first. Features that
+        require scraping WhatsApp, reading chats, automatic replies, hidden
+        collection, or access to another person's report will not be accepted.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What user problem would this solve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the smallest useful version.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: false
+
+  - type: textarea
+    id: privacy
+    attributes:
+      label: Privacy and permission impact
+      description: Does this need a new permission, storage, networking, or sharing? If yes, explain why it is necessary.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: principles
+    attributes:
+      label: Project principles
+      options:
+        - label: The feature keeps usage data on-device by default.
+          required: true
+        - label: The feature requires explicit owner action before sharing any report.
+          required: true
+        - label: The feature does not read WhatsApp chats, contacts, or message contents.
+          required: true

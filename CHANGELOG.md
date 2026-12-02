@@ -20,6 +20,17 @@ semantic versioning once public releases begin.
 - Dark launch screen.
 - Automated unit and widget tests (13 passing, including a 360-wide layout check).
 - Setup, architecture, privacy, testing, roadmap, and contribution docs.
+- GitHub Actions CI for analyze, test, and debug APK builds.
+- GitHub issue forms, pull-request template, security policy, and editor config.
+- Real UI screenshots generated from the Flutter widgets with sample data.
+- Reproducible screenshot generator under `tool/`.
+
+### Fixed
+
+- Launch screen now references the adaptive icon as a drawable instead of
+  decoding it through a bitmap on Android 8+.
+- Bare text styles now inherit the app typeface instead of MaterialApp's root
+  monospace error style.
 
 ### Known limitations
 

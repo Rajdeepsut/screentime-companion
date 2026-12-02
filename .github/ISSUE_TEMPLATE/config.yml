@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Setup and troubleshooting
+    url: https://github.com/Rajdeepsut/screentime-companion/blob/main/docs/SETUP.md
+    about: Install the toolchain, connect a phone, grant Usage access, and fix common problems.
+  - name: Privacy model
+    url: https://github.com/Rajdeepsut/screentime-companion/blob/main/docs/PRIVACY.md
+    about: What the app reads, what it never reads, and the rules for future sharing.
+  - name: Security policy
+    url: https://github.com/Rajdeepsut/screentime-companion/security/policy
+    about: Report a vulnerability or privacy issue privately.
