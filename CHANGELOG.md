@@ -24,6 +24,8 @@ semantic versioning once public releases begin.
 - GitHub issue forms, pull-request template, security policy, and editor config.
 - Real UI screenshots generated from the Flutter widgets with sample data.
 - Reproducible screenshot generator under `tool/`.
+- Downloadable `v0.1.0-alpha.1` debug APK release with per-ABI builds and
+  SHA-256 checksums.
 
 ### Fixed
 

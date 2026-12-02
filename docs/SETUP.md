@@ -205,6 +205,22 @@ The phone should appear with an Android device ID.
 
 ## 5. Install and open the app
 
+### Fast path: install the published alpha
+
+If you only want to test the app and do not need to build it, download the APK
+from the [latest pre-release](https://github.com/Rajdeepsut/screentime-companion/releases):
+
+| Phone | APK |
+| --- | --- |
+| Most modern phones | `arm64-v8a` |
+| Older 32-bit phones | `armeabi-v7a` |
+| Emulator | `x86_64` |
+
+Open the downloaded file on the phone and allow installs from your browser or
+file manager when Android asks. The build is debug-signed and for testing only.
+
+### Build and install from source
+
 With the phone connected:
 
 ```powershell

@@ -35,6 +35,7 @@
 ## Contents
 
 - [Screens](#screens)
+- [Download](#download)
 - [Overview](#overview)
 - [Highlights](#highlights)
 - [Privacy by design](#privacy-by-design)
@@ -63,6 +64,33 @@
 <p align="center">
   <sub>Rendered from the real Flutter widgets with sample data. No personal usage history is shown.</sub>
 </p>
+
+## Download
+
+<p align="center">
+  <a href="https://github.com/Rajdeepsut/screentime-companion/releases/tag/v0.1.0-alpha.1">
+    <img src="https://img.shields.io/badge/Download-debug%20APK-8B6CFF?style=for-the-badge&logo=android&logoColor=white" alt="Download the debug APK" />
+  </a>
+</p>
+
+The first alpha is published as a **GitHub pre-release**. Download the build that
+matches your phone:
+
+| APK | Use it for |
+| --- | --- |
+| `arm64-v8a` | **Most modern phones** — start here |
+| `armeabi-v7a` | Older 32-bit ARM phones |
+| `x86_64` | Android emulators |
+
+SHA-256 checksums are attached to the release. The build requires Android 7.0
+(API 24) or newer.
+
+> **Test build only.** The APK is debug-signed, not a Play Store release, and
+> cannot be updated by a future production-signed build. Physical-device
+> acceptance is still in progress, so expect rough edges. Usage data stays
+> on-device.
+
+Step-by-step install and permission help: [docs/SETUP.md](docs/SETUP.md).
 
 ## Overview
 
@@ -154,7 +182,7 @@ More detail: [architecture notes](docs/ARCHITECTURE.md).
 | CI (GitHub Actions) | Passing on `main` — analyze, test, debug APK |
 | Automated tests | 13 passing |
 | `flutter analyze` | Clean |
-| Debug APK | Builds successfully |
+| Debug APK | Builds successfully; downloadable alpha in [Releases](https://github.com/Rajdeepsut/screentime-companion/releases) |
 | Release manifest audit | `PACKAGE_USAGE_STATS` only; no `INTERNET`. Release APK is debug-signed and not distributable. |
 | WhatsApp companion | Not started by design |
 | iOS | Planned for a later phase |
