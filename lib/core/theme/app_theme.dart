@@ -36,7 +36,11 @@ abstract final class AppColors {
 
 abstract final class AppTheme {
   static ThemeData get dark {
-    final base = ThemeData.dark(useMaterial3: true);
+    final base = ThemeData(
+      brightness: Brightness.dark,
+      useMaterial3: true,
+      fontFamily: 'Roboto',
+    );
     final textTheme = base.textTheme
         .apply(
           bodyColor: AppColors.textPrimary,
@@ -99,7 +103,11 @@ abstract final class AppTheme {
             letterSpacing: 0.1,
             color: AppColors.textPrimary,
           ),
-        );
+        )
+        // Name the family explicitly so every Text style, including bare
+        // const styles in buttons and chips, uses the same typeface. Android
+        // ships Roboto; other platforms fall back to their system font.
+        .apply(fontFamily: 'Roboto');
 
     return base.copyWith(
       scaffoldBackgroundColor: AppColors.background,
@@ -132,6 +140,7 @@ abstract final class AppTheme {
             borderRadius: BorderRadius.circular(18),
           ),
           textStyle: const TextStyle(
+            fontFamily: 'Roboto',
             fontSize: 16,
             fontWeight: FontWeight.w700,
             letterSpacing: 0.1,
@@ -142,7 +151,10 @@ abstract final class AppTheme {
         style: TextButton.styleFrom(
           foregroundColor: AppColors.textSecondary,
           minimumSize: const Size(48, 48),
-          textStyle: const TextStyle(fontWeight: FontWeight.w600),
+          textStyle: const TextStyle(
+            fontFamily: 'Roboto',
+            fontWeight: FontWeight.w600,
+          ),
         ),
       ),
       iconButtonTheme: IconButtonThemeData(
@@ -172,7 +184,10 @@ abstract final class AppTheme {
       ),
       snackBarTheme: SnackBarThemeData(
         backgroundColor: AppColors.surfaceElevated,
-        contentTextStyle: const TextStyle(color: AppColors.textPrimary),
+        contentTextStyle: const TextStyle(
+          fontFamily: 'Roboto',
+          color: AppColors.textPrimary,
+        ),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         behavior: SnackBarBehavior.floating,
       ),
@@ -182,7 +197,11 @@ abstract final class AppTheme {
           borderRadius: BorderRadius.circular(10),
           border: Border.all(color: AppColors.borderStrong),
         ),
-        textStyle: const TextStyle(color: AppColors.textPrimary, fontSize: 12),
+        textStyle: const TextStyle(
+          fontFamily: 'Roboto',
+          color: AppColors.textPrimary,
+          fontSize: 12,
+        ),
         waitDuration: const Duration(milliseconds: 450),
       ),
     );

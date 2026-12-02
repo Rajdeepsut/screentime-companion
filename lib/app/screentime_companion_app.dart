@@ -18,6 +18,15 @@ class ScreenTimeCompanionApp extends StatelessWidget {
       title: 'ScreenTime Companion',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.dark,
+      // MaterialApp's root DefaultTextStyle is intentionally a monospace error
+      // style. Supply the theme's body style so bare TextStyles (chips, step
+      // numbers, buttons) inherit the app typeface instead of that fallback.
+      builder: (context, child) {
+        return DefaultTextStyle(
+          style: Theme.of(context).textTheme.bodyMedium ?? const TextStyle(),
+          child: child ?? const SizedBox.shrink(),
+        );
+      },
       home: UsageGate(repository: repository ?? UsageStatsRepositoryImpl()),
     );
   }
